@@ -1,0 +1,19 @@
+# Scoped to CANARY pods only (via the demo-canary service): so a bad canary
+# reads ~0% success regardless of the exact traffic weight — a hard fail.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: demo-canary
+  namespace: demo
+  labels:
+    release: kps
+spec:
+  namespaceSelector:
+    matchNames: [demo]
+  selector:
+    matchLabels:
+      monitor: demo-canary
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

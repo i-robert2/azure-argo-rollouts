@@ -1,0 +1,8 @@
+{
+  "name": "rollouts-demo",
+  "version": "0.1.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "prom-client": "^15.1.3" }
+}

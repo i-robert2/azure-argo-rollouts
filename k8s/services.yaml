@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+---
+# Stable + canary services: Argo Rollouts manages their selectors (adds the
+# rollouts-pod-template-hash) to steer traffic. ingress-nginx routes to stable;
+# Argo creates a canary ingress pointing at demo-canary with a weight annotation.
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-stable
+  namespace: demo
+spec:
+  selector:
+    app: demo
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-canary
+  namespace: demo
+  labels:
+    monitor: demo-canary   # ServiceMonitor scrapes ONLY canary pods via this svc
+spec:
+  selector:
+    app: demo
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

@@ -1,0 +1,22 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!example.tfvars
+backend.hcl
+crash.log
+
+# Rendered / env-specific
+*.rendered.yaml
+
+# Secrets
+*.secret
+*.pem
+*.key
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.log

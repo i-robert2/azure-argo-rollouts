@@ -1,0 +1,22 @@
+# Success-rate of the CANARY pods over the last minute. Because the
+# ServiceMonitor scrapes only canary pods, http_requests_total here reflects
+# canary traffic only: a bad canary (all 500s) reads 0.0 and fails hard.
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: success-rate
+  namespace: demo
+spec:
+  metrics:
+    - name: success-rate
+      interval: 20s
+      count: 3
+      successCondition: "len(result) == 1 && result[0] >= 0.90"
+      failureLimit: 1
+      provider:
+        prometheus:
+          address: http://kps-kube-prometheus-stack-prometheus.monitoring:9090
+          query: |
+            sum(rate(http_requests_total{code=~"2.."}[1m]))
+            /
+            sum(rate(http_requests_total[1m]))
